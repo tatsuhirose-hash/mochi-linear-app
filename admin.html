@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>問題管理画面｜もっちり一次関数400</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FFFDF7;
+      --bg-dot: #F5EFE2;
+      --card: #FFFFFF;
+      --ink: #5A4A42;
+      --ink-soft: #8C7A70;
+      --pink: #FFB5C2;
+      --pink-soft: #FFE9EE;
+      --mint: #A8E6CF;
+      --mint-soft: #E5F8F0;
+      --yellow: #FFE066;
+      --yellow-soft: #FFF7D6;
+      --lavender: #D8CCF8;
+      --lavender-soft: #F2EDFE;
+      --blue: #BDE0FE;
+      --blue-soft: #EAF5FF;
+      --danger: #FF8A80;
+      --danger-soft: #FFEBEE;
+      --radius-lg: 24px 20px 26px 22px / 22px 26px 20px 24px;
+      --radius-md: 16px 14px 18px 15px / 15px 18px 14px 16px;
+      --shadow: 0 4px 0 #5A4A42;
+      --shadow-sm: 0 3px 0 #5A4A42;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: 'Zen Maru Gothic', 'Hiragino Maru Gothic ProN', 'Yu Gothic', sans-serif;
+      background-color: var(--bg);
+      background-image: radial-gradient(var(--bg-dot) 1.6px, transparent 1.6px);
+      background-size: 22px 22px;
+      color: var(--ink);
+      line-height: 1.6;
+      padding-bottom: 60px;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 20px 16px;
+    }
+
+    .hand-card {
+      background: var(--card);
+      border: 2.5px solid var(--ink);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    .hand-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background: var(--card);
+      border: 2.5px solid var(--ink);
+      border-radius: 999px;
+      box-shadow: var(--shadow-sm);
+      padding: 8px 16px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+
+    .hand-btn:hover { transform: translateY(-1px); box-shadow: 0 4px 0 var(--ink); }
+    .hand-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); }
+
+    .btn-pink { background: var(--pink-soft); }
+    .btn-mint { background: var(--mint-soft); }
+    .btn-yellow { background: var(--yellow-soft); }
+    .btn-lavender { background: var(--lavender-soft); }
+    .btn-blue { background: var(--blue-soft); }
+    .btn-danger { background: var(--danger-soft); }
+
+    .header-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .section-title {
+      font-size: 1.12rem;
+      font-weight: 900;
+      margin: 0 0 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .field-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    label.field-label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: var(--ink-soft);
+    }
+
+    input[type="text"], input[type="number"], select, textarea {
+      width: 100%;
+      border: 2px solid var(--ink);
+      border-radius: 12px;
+      padding: 8px 11px;
+      background: var(--bg);
+      font-size: 0.9rem;
+    }
+
+    textarea {
+      min-height: 110px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.84rem;
+    }
+
+    .prompt-box {
+      background: var(--lavender-soft);
+      border: 2px dashed var(--ink);
+      border-radius: 14px;
+      padding: 14px;
+      font-size: 0.82rem;
+      white-space: pre-wrap;
+      margin-bottom: 10px;
+      max-height: 220px;
+      overflow-y: auto;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 9px;
+      border-radius: 999px;
+      border: 2px solid var(--ink);
+      font-size: 0.74rem;
+      font-weight: 700;
+      background: var(--card);
+    }
+
+    .prob-card {
+      border: 2px solid var(--ink);
+      border-radius: 14px;
+      background: var(--bg);
+      margin-bottom: 10px;
+      overflow: hidden;
+    }
+
+    .prob-card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 14px;
+      background: var(--card);
+      cursor: pointer;
+    }
+
+    .prob-card.open > .prob-card-header {
+      background: var(--yellow-soft);
+      border-bottom: 2px dashed var(--ink);
+    }
+
+    .prob-card-body {
+      display: none;
+      padding: 14px;
+      background: var(--card);
+    }
+
+    .prob-card.open > .prob-card-body {
+      display: block;
+    }
+
+    .pagination-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin: 12px 0;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--ink);
+      color: #FFFDF7;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 999;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(90, 74, 66, 0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 500;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal-box {
+      max-width: 440px;
+      width: 100%;
+      background: var(--card);
+      border: 2.5px solid var(--ink);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+      padding: 22px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="header-bar">
+      <div>
+        <h1 style="margin:0; font-size:1.45rem; font-weight:900;">🛠️ 問題管理画面｜もっちり一次関数400</h1>
+        <div style="font-size:0.84rem; color:var(--ink-soft); font-weight:700;">
+          GitHub更新方式：編集後に「data.json をダウンロード」してリポジトリへ上書きアップロードしてください
+        </div>
+      </div>
+      <div style="display:flex; flex-wrap:wrap; gap:8px;">
+        <label class="hand-btn btn-blue" style="cursor:pointer;">
+          📂 ローカルdata.json読込
+          <input type="file" id="inputLoadJson" accept=".json,application/json" style="display:none;" />
+        </label>
+        <button type="button" id="btnDownloadJson" class="hand-btn btn-mint">⬇ data.json をダウンロード</button>
+      </div>
+    </header>
+
+    <!-- Gemini問題生成プロンプト -->
+    <section class="hand-card">
+      <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px;">
+        <h2 class="section-title" style="margin:0;">✨ Gemini問題生成プロンプト（20問ずつ追加生成用）</h2>
+        <button type="button" id="btnCopyPrompt" class="hand-btn btn-lavender">📋 Gemini問題生成プロンプトをコピー</button>
+      </div>
+      <div id="geminiPromptTemplate" class="prompt-box">中学2年生（都立高校入試対策）向け「一次関数の文章題」アプリ（data.json）に追加する問題を20問作成してください。
+
+【出力ルール】
+1. 出力はそのまま貼り付けられる「純粋なJSONのみ」にしてください（前後の解説文は不要）。
+2. 指定ステップ：ステップ3（立式のみ特訓）またはステップ4（実践演習・2段階5択）など、必要に応じて step を 1〜4 で指定してください。
+3. pattern は 1:初期値+変化の割合 / 2:2点の座標 / 3:動点と面積 / 4:変域の切り替え / 5:2直線の交点、level は 1〜3（難易度）。
+4. 選択肢（choices）は必ず重複のない5択にし、よくある誤答（符号ミス・傾きと切片の逆転など）を入れてください。
+5. すべての問題に hint（切片bと傾きaのヒント）と、4段階解説 explain（xy, b, a, eq）を必ず含めてください。
+
+【JSONフォーマット（例：ステップ3）】
+{
+  "problems": [
+    {
+      "id": "S3_101",
+      "step": 3,
+      "pattern": 1,
+      "level": 2,
+      "prompt": "長さ 24 cm のろうそくに火をつけると、毎分 2 cm の割合で短くなります。x 分後の残りの長さを y cm とします。",
+      "subtask": "y を x の式で表したとき、正しい式を5択から選ぼう！",
+      "hint": "切片 b は最初の長さ 24、傾き a は毎分短くなるので −2 だよ！",
+      "svgConfig": null,
+      "eqHtml": "<span class=\"math-expr\"><i>y</i> = −2<i>x</i> + 24</span>",
+      "choices": [
+        "<span class=\"math-expr\"><i>y</i> = −2<i>x</i> + 24</span>",
+        "<span class=\"math-expr\"><i>y</i> = 2<i>x</i> + 24</span>",
+        "<span class=\"math-expr\"><i>y</i> = 24<i>x</i> − 2</span>",
+        "<span class=\"math-expr\"><i>y</i> = −2<i>x</i> − 24</span>",
+        "<span class=\"math-expr\"><i>y</i> = −2<i>x</i></span>"
+      ],
+      "answerIndex": 0,
+      "explain": {
+        "xy": "x は火をつけてからの時間（分）、y は残りの長さ（cm）です。",
+        "b": "x = 0 の初期値より、切片 b = 24 です。",
+        "a": "毎分 2 cm 短くなるので、傾き a = −2 です。",
+        "eq": "よって式は y = −2x + 24 です。"
+      }
+    }
+  ]
+}</div>
+    </section>
+
+    <!-- JSON一括追加 -->
+    <section class="hand-card">
+      <h2 class="section-title">📥 Geminiが出力したJSONを貼り付けて一括追加</h2>
+      <textarea id="bulkJsonInput" placeholder='{"problems": [ ... ]} または配列 [ ... ] をそのまま貼り付け（```json ... ``` も自動除去）'></textarea>
+      <div style="margin-top:10px; display:flex; gap:10px; flex-wrap:wrap;">
+        <button type="button" id="btnBulkImport" class="hand-btn btn-yellow">➕ 問題を一括追加する</button>
+        <button type="button" id="btnClearBulk" class="hand-btn">クリア</button>
+      </div>
+    </section>
+
+    <!-- 絞り込みフィルター＆一覧エディタ -->
+    <section class="hand-card">
+      <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px;">
+        <h2 class="section-title" style="margin:0;">📚 登録済み問題一覧（全 <span id="totalCountLabel">0</span> 問）</h2>
+        <button type="button" id="btnAddProblem" class="hand-btn btn-pink">＋ 新しい問題を1問追加</button>
+      </div>
+
+      <div class="field-grid">
+        <div>
+          <label class="field-label" for="filterStep">ステップで絞り込み</label>
+          <select id="filterStep">
+            <option value="0">すべて（Step 1〜4）</option>
+            <option value="1">ステップ1：xとyの特定</option>
+            <option value="2">ステップ2：表の実験</option>
+            <option value="3">ステップ3：立式のみ特訓</option>
+            <option value="4">ステップ4：実践演習</option>
+          </select>
+        </div>
+        <div>
+          <label class="field-label" for="filterPattern">パターンで絞り込み</label>
+          <select id="filterPattern">
+            <option value="0">すべて（①〜⑤）</option>
+            <option value="1">① 初期値＋変化の割合</option>
+            <option value="2">② 2点の座標・グラフ</option>
+            <option value="3">③ 動点と面積</option>
+            <option value="4">④ 変域の切り替え</option>
+            <option value="5">⑤ 2直線の交点</option>
+          </select>
+        </div>
+        <div>
+          <label class="field-label" for="filterLevel">難易度で絞り込み</label>
+          <select id="filterLevel">
+            <option value="0">すべて（Lv1〜3）</option>
+            <option value="1">★ 基本 (Lv1)</option>
+            <option value="2">★★ 標準 (Lv2)</option>
+            <option value="3">★★★ 入試 (Lv3)</option>
+          </select>
+        </div>
+        <div>
+          <label class="field-label" for="filterKeyword">キーワード検索（ID・問題文・解説）</label>
+          <input type="text" id="filterKeyword" placeholder="例: S3_001, ろうそく, 動点" />
+        </div>
+      </div>
+
+      <div class="pagination-bar">
+        <span id="filteredCountLabel">該当: 0問</span>
+        <div style="display:flex; gap:8px; align-items:center;">
+          <button type="button" id="btnPrevPage" class="hand-btn" style="padding:4px 12px; font-size:0.8rem;">◀ 前へ</button>
+          <span id="pageLabel">1 / 1</span>
+          <button type="button" id="btnNextPage" class="hand-btn" style="padding:4px 12px; font-size:0.8rem;">次へ ▶</button>
+        </div>
+      </div>
+
+      <div id="problemsEditor"></div>
+    </section>
+  </div>
+
+  <!-- 確認モーダル -->
+  <div id="modalBackdrop" class="modal-backdrop">
+    <div class="modal-box">
+      <h3 id="modalTitle" style="margin-top:0; font-weight:900;">確認</h3>
+      <p id="modalMessage" style="color:var(--ink-soft);"></p>
+      <div style="display:flex; gap:10px; justify-content:center; margin-top:18px;">
+        <button type="button" id="modalCancelBtn" class="hand-btn">キャンセル</button>
+        <button type="button" id="modalOkBtn" class="hand-btn btn-danger">実行</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+  (function() {
+    "use strict";
+
+    const PATTERN_NAMES = {
+      1: '① 初期値＋変化の割合',
+      2: '② 2点の座標・グラフ',
+      3: '③ 動点と面積',
+      4: '④ 変域の切り替え',
+      5: '⑤ 2直線の交点'
+    };
+
+    let data = { version: 1, updatedAt: '', app: 'mochi-linear-400', problems: [] };
+    let currentPage = 1;
+    const PAGE_SIZE = 20;
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove('show'), 2500);
+    }
+
+    function showConfirm(title, msg, onOk) {
+      const bd = document.getElementById('modalBackdrop');
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalMessage').textContent = msg;
+      bd.classList.add('open');
+      document.getElementById('modalCancelBtn').onclick = () => bd.classList.remove('open');
+      document.getElementById('modalOkBtn').onclick = () => { bd.classList.remove('open'); onOk(); };
+    }
+
+    function escapeAttr(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/"/g, '&quot;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    function sanitizeProblem(p, idx = 0) {
+      const obj = (p && typeof p === 'object') ? p : {};
+      const step = Math.min(4, Math.max(1, parseInt(obj.step, 10) || 3));
+      const pattern = Math.min(5, Math.max(1, parseInt(obj.pattern, 10) || 1));
+      const level = Math.min(3, Math.max(1, parseInt(obj.level, 10) || 1));
+      const res = {
+        id: String(obj.id || `S${step}_NEW_${idx + 1}`),
+        step, pattern, level,
+        prompt: String(obj.prompt || ''),
+        subtask: String(obj.subtask || ''),
+        hint: String(obj.hint || ''),
+        svgConfig: obj.svgConfig ?? null,
+        eqHtml: String(obj.eqHtml || ''),
+        explain: {
+          xy: String(obj.explain?.xy || ''),
+          b: String(obj.explain?.b || ''),
+          a: String(obj.explain?.a || ''),
+          eq: String(obj.explain?.eq || '')
+        }
+      };
+      if (step === 2) {
+        res.expectedKeys = Array.isArray(obj.expectedKeys) ? obj.expectedKeys : ['0/1', '1/1', '2/1'];
+        res.tableButtons = Array.isArray(obj.tableButtons) ? obj.tableButtons : [
+          { key: '0/1', html: '0' }, { key: '1/1', html: '1' }, { key: '2/1', html: '2' }, { key: '3/1', html: '3' }, { key: '4/1', html: '4' }
+        ];
+      } else if (step === 4) {
+        res.stageA = obj.stageA && Array.isArray(obj.stageA.choices)
+          ? { choices: obj.stageA.choices.slice(0, 5), answerIndex: parseInt(obj.stageA.answerIndex, 10) || 0 }
+          : { choices: ['y = x', 'y = 2x', 'y = -x', 'y = x + 1', 'y = x - 1'], answerIndex: 0 };
+        res.stageB = obj.stageB && Array.isArray(obj.stageB.choices)
+          ? { qText: String(obj.stageB.qText || 'ステップB：最終的な答えを選ぼう！'), choices: obj.stageB.choices.slice(0, 5), answerIndex: parseInt(obj.stageB.answerIndex, 10) || 0 }
+          : { qText: 'ステップB：最終的な答えを選ぼう！', choices: ['1', '2', '3', '4', '5'], answerIndex: 0 };
+      } else {
+        res.choices = Array.isArray(obj.choices) ? obj.choices.slice(0, 5) : ['選択肢1', '選択肢2', '選択肢3', '選択肢4', '選択肢5'];
+        res.answerIndex = Math.min(4, Math.max(0, parseInt(obj.answerIndex, 10) || 0));
+      }
+      return res;
+    }
+
+    function getFilteredProblems() {
+      const fStep = Number(document.getElementById('filterStep').value);
+      const fPat = Number(document.getElementById('filterPattern').value);
+      const fLv = Number(document.getElementById('filterLevel').value);
+      const kw = document.getElementById('filterKeyword').value.trim().toLowerCase();
+
+      return data.problems.filter(p => {
+        if (fStep && p.step !== fStep) return false;
+        if (fPat && p.pattern !== fPat) return false;
+        if (fLv && p.level !== fLv) return false;
+        if (kw) {
+          const hay = `${p.id} ${p.prompt} ${p.hint} ${p.explain?.xy || ''} ${p.explain?.eq || ''}`.toLowerCase();
+          if (!hay.includes(kw)) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderList() {
+      document.getElementById('totalCountLabel').textContent = data.problems.length;
+      const filtered = getFilteredProblems();
+      const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+      if (currentPage > totalPages) currentPage = totalPages;
+
+      document.getElementById('filteredCountLabel').textContent = `該当: ${filtered.length}問`;
+      document.getElementById('pageLabel').textContent = `${currentPage} / ${totalPages}`;
+      document.getElementById('btnPrevPage').disabled = currentPage <= 1;
+      document.getElementById('btnNextPage').disabled = currentPage >= totalPages;
+
+      const slice = filtered.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE);
+      const container = document.getElementById('problemsEditor');
+      container.innerHTML = '';
+
+      if (slice.length === 0) {
+        container.innerHTML = '<p style="text-align:center; color:var(--ink-soft); font-weight:700;">該当する問題がありません。ローカルの data.json を読み込むか、新規追加してください。</p>';
+        return;
+      }
+
+      slice.forEach(p => {
+        const card = document.createElement('div');
+        card.className = 'prob-card';
+        const previewPrompt = p.prompt.length > 52 ? p.prompt.slice(0, 52) + '…' : p.prompt;
+        card.innerHTML = `
+          <div class="prob-card-header">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px;">
+              <span class="badge" style="background:var(--lavender-soft);">${escapeAttr(p.id)}</span>
+              <span class="badge" style="background:var(--blue-soft);">Step ${p.step}</span>
+              <span class="badge">${escapeAttr(PATTERN_NAMES[p.pattern] || '')}</span>
+              <span class="badge" style="background:var(--yellow-soft);">Lv${p.level}</span>
+              <span style="font-size:0.84rem; font-weight:700;">${escapeAttr(previewPrompt)}</span>
+            </div>
+            <div style="display:flex; gap:6px; align-items:center;">
+              <span class="toggle-hint" style="font-size:0.78rem; color:var(--ink-soft); font-weight:700;">▶ 編集</span>
+              <button type="button" class="hand-btn btn-danger del-btn" style="padding:3px 10px; font-size:0.76rem;">削除</button>
+            </div>
+          </div>
+          <div class="prob-card-body">
+            <div class="field-grid">
+              <div><label class="field-label">問題ID</label><input type="text" class="ed-id" value="${escapeAttr(p.id)}" /></div>
+              <div>
+                <label class="field-label">ステップ</label>
+                <select class="ed-step">
+                  ${[1,2,3,4].map(s => `<option value="${s}" ${p.step === s ? 'selected' : ''}>Step ${s}</option>`).join('')}
+                </select>
+              </div>
+              <div>
+                <label class="field-label">パターン</label>
+                <select class="ed-pat">
+                  ${[1,2,3,4,5].map(pt => `<option value="${pt}" ${p.pattern === pt ? 'selected' : ''}>${PATTERN_NAMES[pt]}</option>`).join('')}
+                </select>
+              </div>
+              <div>
+                <label class="field-label">難易度 (1〜3)</label>
+                <select class="ed-lv">
+                  <option value="1" ${p.level === 1 ? 'selected' : ''}>Lv1 (基本)</option>
+                  <option value="2" ${p.level === 2 ? 'selected' : ''}>Lv2 (標準)</option>
+                  <option value="3" ${p.level === 3 ? 'selected' : ''}>Lv3 (入試)</option>
+                </select>
+              </div>
+            </div>
+            <div style="margin-bottom:10px;">
+              <label class="field-label">問題文 (prompt)</label>
+              <textarea class="ed-prompt" style="min-height:64px; font-family:inherit;">${escapeAttr(p.prompt)}</textarea>
+            </div>
+            <div style="margin-bottom:10px;">
+              <label class="field-label">ヒント (hint)</label>
+              <input type="text" class="ed-hint" value="${escapeAttr(p.hint || '')}" />
+            </div>
+            ${p.step === 1 || p.step === 3 ? `
+              <div class="field-grid">
+                ${(p.choices || []).map((c, ci) => `
+                  <div><label class="field-label">選択肢 ${ci} ${ci === p.answerIndex ? '（★正解）' : ''}</label><input type="text" class="ed-choice" data-ci="${ci}" value="${escapeAttr(c)}" /></div>
+                `).join('')}
+                <div><label class="field-label">正解インデックス (0〜4)</label><input type="number" min="0" max="4" class="ed-ans" value="${p.answerIndex}" /></div>
+              </div>
+            ` : ''}
+            <div class="field-grid">
+              <div><label class="field-label">解説① xとyの定義</label><input type="text" class="ed-ex-xy" value="${escapeAttr(p.explain?.xy || '')}" /></div>
+              <div><label class="field-label">解説② 切片 b</label><input type="text" class="ed-ex-b" value="${escapeAttr(p.explain?.b || '')}" /></div>
+              <div><label class="field-label">解説③ 傾き a</label><input type="text" class="ed-ex-a" value="${escapeAttr(p.explain?.a || '')}" /></div>
+              <div><label class="field-label">解説④ 式・計算</label><input type="text" class="ed-ex-eq" value="${escapeAttr(p.explain?.eq || '')}" /></div>
+            </div>
+          </div>`;
+
+        const hdr = card.querySelector('.prob-card-header');
+        hdr.addEventListener('click', e => {
+          if (e.target.closest('.del-btn')) return;
+          card.classList.toggle('open');
+          hdr.querySelector('.toggle-hint').textContent = card.classList.contains('open') ? '▼ 閉じる' : '▶ 編集';
+        });
+
+        card.querySelector('.del-btn').addEventListener('click', () => {
+          showConfirm('問題削除', `問題 ${p.id} を削除しますか？`, () => {
+            const idx = data.problems.indexOf(p);
+            if (idx !== -1) data.problems.splice(idx, 1);
+            renderList();
+            showToast(`${p.id} を削除しました`);
+          });
+        });
+
+        card.querySelector('.ed-id').addEventListener('input', e => { p.id = e.target.value; });
+        card.querySelector('.ed-step').addEventListener('change', e => { p.step = Number(e.target.value); });
+        card.querySelector('.ed-pat').addEventListener('change', e => { p.pattern = Number(e.target.value); });
+        card.querySelector('.ed-lv').addEventListener('change', e => { p.level = Number(e.target.value); });
+        card.querySelector('.ed-prompt').addEventListener('input', e => { p.prompt = e.target.value; });
+        card.querySelector('.ed-hint').addEventListener('input', e => { p.hint = e.target.value; });
+        card.querySelector('.ed-ex-xy').addEventListener('input', e => { p.explain.xy = e.target.value; });
+        card.querySelector('.ed-ex-b').addEventListener('input', e => { p.explain.b = e.target.value; });
+        card.querySelector('.ed-ex-a').addEventListener('input', e => { p.explain.a = e.target.value; });
+        card.querySelector('.ed-ex-eq').addEventListener('input', e => { p.explain.eq = e.target.value; });
+        card.querySelectorAll('.ed-choice').forEach(inp => {
+          inp.addEventListener('input', e => { p.choices[Number(inp.dataset.ci)] = e.target.value; });
+        });
+        const ansInp = card.querySelector('.ed-ans');
+        if (ansInp) ansInp.addEventListener('input', e => { p.answerIndex = Math.min(4, Math.max(0, Number(e.target.value) || 0)); });
+
+        container.appendChild(card);
+      });
+    }
+
+    async function loadInitialData() {
+      try {
+        const res = await fetch('data.json', { cache: 'no-store' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const parsed = await res.json();
+        if (parsed && Array.isArray(parsed.problems)) {
+          data = parsed;
+          showToast(`data.json を読み込みました（${data.problems.length}問）`);
+        }
+      } catch {
+        showToast('同階層の data.json を取得できませんでした（ローカル読込から開けます）');
+      }
+      renderList();
+    }
+
+    ['filterStep', 'filterPattern', 'filterLevel'].forEach(id => {
+      document.getElementById(id).addEventListener('change', () => { currentPage = 1; renderList(); });
+    });
+    document.getElementById('filterKeyword').addEventListener('input', () => { currentPage = 1; renderList(); });
+    document.getElementById('btnPrevPage').addEventListener('click', () => { if (currentPage > 1) { currentPage--; renderList(); } });
+    document.getElementById('btnNextPage').addEventListener('click', () => { currentPage++; renderList(); });
+
+    document.getElementById('btnCopyPrompt').addEventListener('click', async () => {
+      const text = document.getElementById('geminiPromptTemplate').textContent;
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast('Gemini問題生成プロンプトをコピーしました！');
+      } catch {
+        const ta = document.createElement('textarea');
+        ta.value = text; document.body.appendChild(ta); ta.select();
+        document.execCommand('copy'); document.body.removeChild(ta);
+        showToast('Gemini問題生成プロンプトをコピーしました！');
+      }
+    });
+
+    document.getElementById('btnClearBulk').addEventListener('click', () => {
+      document.getElementById('bulkJsonInput').value = '';
+    });
+
+    document.getElementById('btnBulkImport').addEventListener('click', () => {
+      let raw = document.getElementById('bulkJsonInput').value.trim();
+      if (!raw) { showToast('JSONを貼り付けてください'); return; }
+      raw = raw.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '').trim();
+      try {
+        const parsed = JSON.parse(raw);
+        const list = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.problems) ? parsed.problems : null);
+        if (!list) throw new Error('problems配列が見つかりません');
+        list.forEach((p, i) => data.problems.push(sanitizeProblem(p, i)));
+        document.getElementById('bulkJsonInput').value = '';
+        renderList();
+        showToast(`${list.length}問を追加しました！`);
+      } catch (err) {
+        showToast('JSON解析エラー: ' + err.message);
+      }
+    });
+
+    document.getElementById('btnAddProblem').addEventListener('click', () => {
+      const newP = sanitizeProblem({
+        id: `S3_${String(data.problems.length + 1).padStart(3, '0')}`,
+        step: 3, pattern: 1, level: 1,
+        prompt: '新しい一次関数の問題文を入力してください。',
+        subtask: 'y を x の式で表したとき、正しい式を5択から選ぼう！'
+      });
+      data.problems.unshift(newP);
+      currentPage = 1;
+      renderList();
+      showToast('新しい問題を先頭に追加しました');
+    });
+
+    document.getElementById('inputLoadJson').addEventListener('change', e => {
+      const f = e.target.files?.[0];
+      if (!f) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result));
+          if (!parsed || !Array.isArray(parsed.problems)) throw new Error('problems配列がありません');
+          data = parsed;
+          currentPage = 1;
+          renderList();
+          showToast(`ローカルdata.jsonを読み込みました（${data.problems.length}問）`);
+        } catch (err) {
+          showToast('読込エラー: ' + err.message);
+        }
+        e.target.value = '';
+      };
+      reader.readAsText(f);
+    });
+
+    document.getElementById('btnDownloadJson').addEventListener('click', () => {
+      const now = new Date();
+      data.updatedAt = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'data.json'; a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast(`最新の data.json（${data.problems.length}問）をダウンロードしました！`);
+    });
+
+    window.addEventListener('DOMContentLoaded', loadInitialData);
+  })();
+  </script>
+</body>
+</html>
